@@ -1,5 +1,6 @@
-import { renderPlants } from "./ui.js"
-
+import { renderPlants ,gestionEtat  } from "./ui.js"
+import { saveData} from "./storage.js";
+const notification=document.querySelector("#noti-message")
 export function ajoutePlant(arr, task = 'ajoute', objet = null) {
     const form = document.querySelector("#add-plant form")
     const titleForm = document.querySelector("#head-form")
@@ -110,8 +111,10 @@ export function ajoutePlant(arr, task = 'ajoute', objet = null) {
                 image: plantImg.value
             }
             arr.push(obj)
+            arr=critiquestock(arr)
+            saveData(arr)
             alert("Créature ajoutée avec succès !");
-            console.log(arr)
+            gestionEtat(notification,`"Plante ajoutée avec succès  !" ${obj.name}`,"success")
             renderPlants(arr)
             clearError()
             form.reset()
@@ -130,8 +133,9 @@ export function ajoutePlant(arr, task = 'ajoute', objet = null) {
             }
             const index = arr.findIndex(pl => pl.id === objet.id)
             arr[index] = objet
-            alert("Plante Modifier avec succès !");
-            console.log(arr[index])
+            arr=critiquestock(arr)
+            gestionEtat(notification,`"Plante Modifier avec succès !" ${arr[index].name}`,"success")
+            saveData(arr)
             renderPlants(arr)
             clearError()
             form.reset()
@@ -189,6 +193,8 @@ export function deletePlant(arr, plantId) {
     const index = arr.findIndex(pl => pl.id === plantId)
     if (confirm(`Voulez vous de supprimer cette plante " ${arr[index].name} "`)) {
         arr.splice(index, 1)
+        saveData(arr)
+        gestionEtat(notification,`"Plante Suprimmer avec succès !" ${arr[index].name}`,"success")
     }
 }
 export function critiquestock(data){
@@ -210,4 +216,35 @@ export function critiquestock(data){
             return pl
         }
     })
+}
+
+
+/// mise en  sti
+export function filterbyquantity(arr,quant=60){
+    return arr.filter(pl=>pl.quantity>quant)
+}
+export function renderquantity(arr){
+    const alertquant= document.querySelector("#alert-container")
+    alertquant.innerHTML=""
+    arr.forEach(pl=>{
+        const art=document.createElement("div")
+        art.className="flex items-center gap-3"
+        art.innerHTML=`<div
+                                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8">
+                                        <path d="M12 3v18M5 12h14" />
+                                        <path d="M12 3c-5 3-7 7-7 9a7 7 0 0 0 14 0c0-2-2-6-7-9z" />
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-sm font-semibold text-slate-800">${pl.name}</p>
+                                    <p class="text-xs text-slate-400">Only ${pl.quantity} units left</p>
+                                </div>
+                                <span class="rounded-full bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700">
+                                    ${pl.stock[0]}
+                                </span>`
+                        alertquant.append(art)        
+    })
+   
 }
