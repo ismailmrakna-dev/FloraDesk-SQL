@@ -143,7 +143,7 @@ UPDATE categorie
 SET nom = 'PLant Aromatique'
 WHERE nom = 'Aromatique';
 DELETE FROM categorie
-WHERE nom = 'Decoration';
+WHERE nom = 'Fleurs';
 
 
 -- plantes table
@@ -166,11 +166,11 @@ VALUES
 ('Jasmin Blanc', 55.00, 22, 5, 5),
 ('Passiflore Bleue', 65.00, 9, 3, 5);
 
-UPDATE categorie
-SET nom = 'PLant Aromatique'
-WHERE nom = 'Aromatique';
-DELETE FROM categorie
-WHERE nom = 'Decoration';
+UPDATE plante
+SET nom = 'PLant Aromatiques'
+WHERE nom = 'Passiflore Bleue';
+DELETE FROM plante
+WHERE nom = 'PLant Aromatiques';
 
 
 -- client table
@@ -184,11 +184,11 @@ INSERT INTO client (nom, ville, telephone, email) VALUES
 ('Rachid Tahiri', 'Tanger', '0622000107', 'rachid.tahiri@example.com'),
 ('Nour El Amrani', 'Meknes', '0622000108', 'nour.amrani@example.com');
 
-UPDATE categorie
-SET nom = 'PLant Aromatique'
-WHERE nom = 'Aromatique';
-DELETE FROM categorie
-WHERE nom = 'Fleurs';
+UPDATE client
+SET nom = 'Hamza Idrissi'
+WHERE nom = 'Hamza Chraibi';
+DELETE FROM client
+WHERE nom = 'Hamza Idrissi';
 
 
 -- commandes table
@@ -203,11 +203,11 @@ INSERT INTO commande (date_commande, statut, id_client) VALUES
 ('2026-12-08', 'livree', 8),
 ('2026-12-09', 'livree', 1),
 ('2026-12-10', 'en_attente', 3);
-UPDATE categorie
-SET nom = 'PLant Aromatique'
-WHERE nom = 'Aromatique';
-DELETE FROM categorie
-WHERE nom = 'Decoration';
+UPDATE commande
+SET  statut = 'en_attente'
+WHERE nom = 12;
+DELETE FROM commande
+WHERE id = 11;
 
 
 -- fournisseur table
@@ -216,11 +216,11 @@ INSERT INTO fournisseur (nom, ville, telephone) VALUES
 ('Flora Mediterranee', 'Agadir', '0528000102'),
 ('Pepiniere Al Waha', 'Marrakech', '0524000103'),
 ('Eco Plantes Maroc', 'Rabat', '0537000104');
-UPDATE categorie
-SET nom = 'PLant Aromatique'
-WHERE nom = 'Aromatique';
-DELETE FROM categorie
-WHERE nom = 'Decoration';
+UPDATE fournisseur
+SET ville = 'Errachidia'
+WHERE telephone = '0528000102';
+DELETE FROM fournisseur
+WHERE telephone = '0528000102';
 
 
 -- fournisseur_plante table
@@ -251,12 +251,6 @@ VALUES
 (2, 14, 30.00),
 (3, 14, 32.00),
 (4, 15, 38.00);
-
-UPDATE categorie
-SET nom = 'PLant Aromatique'
-WHERE nom = 'Aromatique';
-DELETE FROM categorie
-WHERE nom = 'Decoration';
 
 
 
@@ -289,17 +283,17 @@ VALUES
 (10, 8, 1, 125.00),
 (10, 13, 2, 70.00);
 
-UPDATE categorie
-SET nom = 'PLant Aromatique'
-WHERE nom = 'Aromatique';-- DELETE 7 : CATEGORIE
-DELETE FROM categorie
-WHERE nom = 'Decoration';
+UPDATE ligne_commande
+SET quantite = 5 
+WHERE id_commande=10 AND id_plante=8;
+DELETE FROM ligne_commande
+WHERE id_commande=10 AND id_plante=8;
 
-SELECT * FROM categorie WHERE nom LIKE 'FD Demo%';
-SELECT * FROM plante WHERE nom LIKE 'FD Demo%';
-SELECT * FROM fournisseur WHERE nom LIKE 'FD Demo%';
+SELECT * FROM categorie ;
+SELECT * FROM plante;
+SELECT * FROM fournisseur;
 SELECT * FROM fournisseur_plante;
-SELECT * FROM client WHERE nom LIKE 'FD Demo%';
+SELECT * FROM client;
 SELECT * FROM commande;
 SELECT * FROM ligne_commande;
 
